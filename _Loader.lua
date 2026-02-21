@@ -52,7 +52,8 @@ local luaFiles = {
   "npc_talk",
   "xeno_menu",
   "hold_target",
-  "cavebot_control_panel"
+  "cavebot_control_panel",
+  "energy_ring"
 }
 
 for i, file in ipairs(luaFiles) do
@@ -172,33 +173,7 @@ macro(200, "Smart Spell Handling - Paladin", function()
 end)
 
 
-------------------------------------------------
-setDefaultTab("Main")
-
-local energyRingId = 3051 -- ID Energy Ring
-local previousRing = nil
-
-macro(100, "Auto Energy Ring", function()
-    local currentHp = hppercent()
-    local ring = getInventoryItem(SlotFinger)
-
-    -- Jeśli HP jest poniżej 30%, zakładamy Energy Ring
-    if currentHp <= 30 then
-        if not ring or ring:getId() ~= energyRingId then
-            previousRing = ring and ring:getId() or nil -- Zapamiętaj poprzedni pierścień
-            g_game.equipItemId(energyRingId, SlotFinger)
-        end
-    end
-
-    -- Jeśli HP przekroczy 40%, zdejmujemy Energy Ring i przywracamy poprzedni pierścień
-    if currentHp > 40 and ring and ring:getId() == energyRingId then
-        if previousRing and previousRing > 0 then
-            g_game.equipItemId(previousRing, SlotFinger)
-        else
-            g_game.equipItemId(0, SlotFinger) -- Zdjęcie pierścienia, jeśli nie było wcześniejszego
-        end
-    end
-end)
-
+-----------------------------------------------------------------------------------------------------------------------------------
+-- Energy Ring dla Paladyna załadowany z energy_ring.lua
 -----------------------------------------------------------------------------------------------------------------------------------
 
